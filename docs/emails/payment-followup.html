@@ -1,0 +1,142 @@
+<!--
+  GOD MUSCLE GEARS — "we have not seen your payment" follow-up
+  Sent by GMG - Payment Follow-Up, 24 hours after an order that is still unpaid.
+  ONE email node, THREE variants: BANK, BTC, USDT.
+
+  ┌─ ONE NODE, NO BRANCHING — WHERE THE COPY ACTUALLY LIVES ─────────────────┐
+  │ The shell below is the whole template and it holds no conditionals. Every │
+  │ line that differs by payment method is built in the `Find Unpaid Orders`  │
+  │ Code node and arrives as a field: subject, introLine, methodLine,         │
+  │ beforeHtml, hindranceLine, afterHtml, paypalLine, reassureLine.           │
+  │                                                                          │
+  │ Same arrangement as tracking-shipped.html (headline/greeting/intro/       │
+  │ numbersHtml). Edit the WORDS in the Code node's VARIANTS map; edit the    │
+  │ LAYOUT here. Adding a fourth payment method should touch only the map.    │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ WHY THE THREE VARIANTS ARE NOT COSMETIC ────────────────────────────────┐
+  │ BANK  — status BANK_TRANSFER. A bank row has a BLANK expiresAt: it never  │
+  │         expires, never closes, and is invisible to both Find Expired      │
+  │         Orders and the payment watcher (findMatch needs a coin). Before   │
+  │         this workflow it went quiet forever. 24h after the order is the   │
+  │         only signal there is.                                             │
+  │                                                                          │
+  │ BTC    — status EXPIRED + coin BTC. Expires 12h after the order.          │
+  │ USDT   — status EXPIRED + coin USDT. Expires 6h after the order.          │
+  │                                                                          │
+  │ So by the 24-hour mark a crypto order is ALREADY EXPIRED and has already  │
+  │ had Send Expired Email. This is the second, later nudge — the one that    │
+  │ asks what went wrong and offers PayPal.                                   │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ THE ONE RULE FOR THE CRYPTO VARIANTS ───────────────────────────────────┐
+  │ NEVER REPEAT THE QUOTED COIN AMOUNT.                                      │
+  │                                                                          │
+  │ `expectedAmount` was locked to the rate at order time and the quote has   │
+  │ lapsed. Sending it again tells the customer to pay a number that is now   │
+  │ wrong, which lands short or over and has to be unpicked by hand. The      │
+  │ DOLLAR total is stable and is the only figure shown; the coin amount is   │
+  │ replaced by "reply and we will send you a fresh quote".                   │
+  │                                                                          │
+  │ A unit test asserts the expectedAmount never appears in any rendered      │
+  │ field. Keep that test if you touch this.                                  │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ THE ONE RULE FOR ALL THREE ─────────────────────────────────────────────┐
+  │ IT ASKS A QUESTION. IT DOES NOT CHASE A DEBT.                            │
+  │                                                                          │
+  │ Every line assumes something got in the way, not that the customer is     │
+  │ avoiding us. NEVER add a deadline, a countdown, or "or your order will be │
+  │ cancelled" — nothing in the system cancels these orders, so it would be a │
+  │ lie as well as a lost sale.                                               │
+  │                                                                          │
+  │ And never tell a crypto buyer the order is dead: since the 2026-09-25 fix │
+  │ a late payment still matches as EXPIRED_NEAR → REVIEW and is still        │
+  │ honoured. Same rule as payment-expired.html.                              │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ THE CRYPTO "ALREADY SENT IT?" PARAGRAPH IS NOT OPTIONAL ────────────────┐
+  │ A buyer who already paid and is reading a "we have not seen your payment" │
+  │ email will pay twice unless told not to. A second payment is a manual     │
+  │ refund for both sides. Bank transfer does NOT carry this paragraph — it   │
+  │ carries the "check your spam folder for the details" line instead.        │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ THE USDT TRC-20 WARNING IS THE ONLY TRULY COIN-SPECIFIC LINE ───────────┐
+  │ USDT sent over Ethereum or BSC to a TRON address is gone for good. This   │
+  │ email is read exactly when someone is about to re-send, often from a      │
+  │ different exchange than they first tried. That is when the chain gets     │
+  │ picked wrong. Keep the warning.                                           │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ THE PAYPAL PARAGRAPH IS AN OFFER TO ASK, NOT AN OFFER ──────────────────┐
+  │ PayPal is NOT a supported payment method. Every request is arranged by    │
+  │ hand by Lester, so the wording is deliberately "we may be able to… we     │
+  │ would need to clear it for your order first". It must never read as a     │
+  │ button the customer can press. If PayPal ever becomes a real checkout     │
+  │ option this paragraph gets REPLACED, not edited — a standing offer and a  │
+  │ case-by-case favour are different promises.                               │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ⚠ BANK TRANSFER ASSUMES THE DETAILS WERE ALREADY SENT. Payment instructions
+  for a bank transfer are manual, and the copy says "we sent the payment details
+  over after you ordered". If they were never sent, this email asks why someone
+  has not paid an invoice they never received. Send them before the 24h mark.
+
+  SENT ONCE, EVER. `followupEmailed` / `followupEmailedAt` on the Orders tab are
+  stamped after a successful send and `Find Unpaid Orders` skips any stamped row.
+  Without that stamp this fires every hour, forever, at the same person.
+
+  Paste as the HTML body of the "Send Follow-Up Email" node, in expression mode
+  (prefixed with =) so the expressions resolve.
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f5; padding:24px 0; font-family:Arial,Helvetica,sans-serif;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px; background:#ffffff; border-radius:12px; overflow:hidden;">
+        <tr>
+          <td style="background:#111111; padding:20px 24px;">
+            <p style="margin:0; font-size:15px; font-weight:bold; letter-spacing:2px; color:#ffffff;">GOD MUSCLE GEARS</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:28px 24px 8px;">
+            <p style="margin:0 0 6px; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#b45309;">Waiting on your payment</p>
+            <p style="margin:0 0 18px; font-size:22px; font-weight:bold; color:#111111;">Hi {{ $json.firstName }},</p>
+            <p style="margin:0 0 18px; font-size:15px; line-height:1.6; color:#333333;">{{ $json.introLine }}</p>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">
+              <tr>
+                <td style="background:#fafafa; border:1px solid #e5e5e5; border-radius:8px; padding:16px 18px;">
+                  <p style="margin:0 0 10px; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#666666;">Your order</p>
+                  <p style="margin:0 0 4px; font-size:15px; line-height:1.6; color:#333333;">{{ $json.itemsLine }}</p>
+                  <p style="margin:0 0 10px; font-size:14px; line-height:1.6; color:#666666;">Order {{ $json.orderId }} &middot; {{ $json.methodLine }}</p>
+                  <p style="margin:0; font-size:20px; font-weight:bold; color:#111111;">{{ $json.totalLine }}</p>
+                </td>
+              </tr>
+            </table>
+            <!-- crypto: amber callout (fresh quote / TRC-20) + "already sent it?". bank: empty. -->
+            {{ $json.beforeHtml }}
+            <p style="margin:0 0 18px; font-size:15px; line-height:1.6; color:#333333;">{{ $json.hindranceLine }}</p>
+            <!-- bank: "check your spam folder for the details". crypto: empty. -->
+            {{ $json.afterHtml }}
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;">
+              <tr>
+                <td style="background:#eff6ff; border-left:3px solid #2563eb; border-radius:6px; padding:16px 18px;">
+                  <p style="margin:0 0 8px; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#1e40af;">Another way to pay</p>
+                  <p style="margin:0; font-size:15px; line-height:1.6; color:#333333;">{{ $json.paypalLine }}</p>
+                </td>
+              </tr>
+            </table>
+            <p style="margin:0 0 18px; font-size:15px; line-height:1.6; color:#333333;">{{ $json.reassureLine }}</p>
+            <p style="margin:0 0 24px; font-size:14px; line-height:1.6; color:#666666;">Easiest way to reach us is a reply to this email, or message us on Telegram at <a href="https://t.me/Godmusclegear" style="color:#0088cc; text-decoration:none;">@Godmusclegear</a> or on <a href="https://wa.me/639206852637" style="color:#25d366; text-decoration:none;">WhatsApp</a>.</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="border-top:1px solid #e5e5e5; padding:16px 24px;">
+            <p style="margin:0; font-size:12px; line-height:1.6; color:#999999;">GOD MUSCLE GEARS &middot; <a href="https://godmusclegears.com" style="color:#999999; text-decoration:underline;">godmusclegears.com</a><br>This is an automated message about order {{ $json.orderId }}.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
