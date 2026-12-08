@@ -958,9 +958,9 @@ const FEATURED_CATALOG = (function () {
     ['xeno-epitalon',                 'Epitalon',                               41.00, 'images/xeno-epitalon.jpg',                'Xeno', 'Peptide'],
     ['xeno-bpc-15710mg',              'BPC-157',                                95.00, 'images/xeno-bpc-15710mg.jpg',             'Xeno', 'Peptide'],
     ['xeno-semax',                    'Semax',                                  68.00, 'images/xeno-semax.jpg',                   'Xeno', 'Peptide'],
-    ['xeno-tirzepatide',            'Tirzepatide 10mg',                          130.00, 'images/xeno-tirzepatide.jpg',          'Xeno', 'Peptide'],
-    ['xeno-retatrutide',            'Retatrutide 10mg',                          140.00, 'images/xeno-retatrutide.jpg',          'Xeno', 'Peptide'],
-    ['xeno-selank',                 'Selank 5mg',                                 54.00, 'images/xeno-selank.jpg',               'Xeno', 'Peptide'],
+    ['xeno-tirzepatide',            'Tirzepatide 10mg',                          166.00, 'images/xeno-tirzepatide.jpg',          'Xeno', 'Peptide'],
+    ['xeno-retatrutide',            'Retatrutide 10mg',                          180.00, 'images/xeno-retatrutide.jpg',          'Xeno', 'Peptide'],
+    ['xeno-selank',                 'Selank 5mg',                                 56.00, 'images/xeno-selank.jpg',               'Xeno', 'Peptide'],
     // Xeno — Orals
     ['xeno-arimidex',                 'Arimidex',                               68.00, 'images/xeno-arimidex.jpg',                'Xeno', 'Oral'],
     ['xeno-t3',                       'T3',                                     41.00, 'images/xeno-t3.jpg',                      'Xeno', 'Oral'],
@@ -974,8 +974,8 @@ const FEATURED_CATALOG = (function () {
     ['xeno-femara',                   'Femara',                                 33.00, 'images/xeno-femara.jpg',                  'Xeno', 'Oral'],
     ['xeno-primo-s',                  'Primo S',                                81.00, 'images/xeno-primo-s.jpg',                 'Xeno', 'Oral'],
     ['xeno-superdrol',                'Superdrol',                              60.00, 'images/xeno-superdrol.jpg',               'Xeno', 'Oral'],
-    ['xeno-turinabol',                'Turinabol',                              73.00, 'images/xeno-turinabol.jpg',               'Xeno', 'Oral'],
-    ['xeno-tamox',                    'Tamox',                                  54.00, 'images/xeno-tamox.jpg',                   'Xeno', 'Oral'],
+    ['xeno-turinabol',                'Turinabol',                              75.00, 'images/xeno-turinabol.jpg',               'Xeno', 'Oral'],
+    ['xeno-tamox',                    'Tamox',                                  56.00, 'images/xeno-tamox.jpg',                   'Xeno', 'Oral'],
     ['xeno-clomiphene',               'Clomiphene',                             87.00, 'images/xeno-clomiphene.jpg',              'Xeno', 'Oral'],
     ['xeno-clenbuterol',              'Clenbuterol',                           149.00, 'images/xeno-clenbuterol.jpg',             'Xeno', 'Oral'],
     // Ultima — Injectables
