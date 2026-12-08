@@ -1,0 +1,78 @@
+<!--
+  GOD MUSCLE GEARS — "your code earned a commission" email
+  Sent by GMG - Affiliate Notify when an order that used an affiliate's promo
+  code reaches status PAID. One email per order, ever.
+
+  ┌─ THE ONE RULE FOR THIS FILE ─────────────────────────────────────────────┐
+  │ THIS EMAIL MUST NEVER CONTAIN THE CUSTOMER.                              │
+  │                                                                          │
+  │ The order row it is built from holds customerName, email, phone,         │
+  │ whatsapp, fullAddress and the items bought. NONE of that may appear here, │
+  │ and no future "helpful" addition may bring it back.                       │
+  │                                                                          │
+  │ These are controlled substances. Sending a buyer's name and address to a  │
+  │ third party because that person shared a discount code is a serious harm  │
+  │ to the buyer and a serious liability for the business. An affiliate needs │
+  │ exactly four things to trust the count: their code, the order reference,  │
+  │ the date, and the money. They are the only things in here.                │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ IT FIRES ON PAID, NOT ON ORDER PLACED ──────────────────────────────────┐
+  │ Four of the first ten orders on the Orders tab expired unpaid. Notifying  │
+  │ at checkout would promise commission on orders that never pay and force a │
+  │ claw-back, which is the fastest way to lose an affiliate's trust.         │
+  │ `Match Affiliate Orders` filters on `status === 'PAID'` for that reason.  │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  ┌─ THE COMMISSION BASE EXCLUDES SHIPPING ──────────────────────────────────┐
+  │ base = usdTotal − shippingTotal. Shipping is pass-through: it goes        │
+  │ straight to the carrier and earns the business nothing, so paying         │
+  │ commission on it would be paying out of money that was never ours. The    │
+  │ email says so in as many words, so nobody has to ask.                     │
+  └──────────────────────────────────────────────────────────────────────────┘
+
+  SELF-USE NEVER REACHES THIS EMAIL. `Match Affiliate Orders` compares the
+  order's email, phone/WhatsApp and address against the affiliate's own row;
+  a hit routes to a Telegram flag for the owner and stamps the order
+  `SELF-USE` instead of sending. Those are EXACT matches only — a different
+  email walks straight through — so it is a flag, never proof.
+
+  Affiliates live on the `Affiliates` tab (code · name · email · phone ·
+  address · ratePct · active · joined · notes), so adding or pausing one is a
+  row edit. ⚠ The discount codes themselves are hashed in `script.js`
+  (`percentageMap`), so a NEW code still needs one small deploy.
+
+  Sent once per order: `affiliateNotified` / `affiliateNotifiedAt` on the
+  Orders tab are stamped after a successful send and the matcher skips any
+  stamped row.
+
+  Paste as the HTML body of the "Send Affiliate Email" node, in expression
+  mode (prefixed with =) so the expressions resolve.
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f5; padding:24px 0; font-family:Arial,Helvetica,sans-serif;">
+  <tr><td align="center">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px; background:#ffffff; border-radius:12px; overflow:hidden;">
+      <tr><td style="background:#111111; padding:20px 24px;">
+        <p style="margin:0; font-size:15px; font-weight:bold; letter-spacing:2px; color:#ffffff;">GOD MUSCLE GEARS</p>
+      </td></tr>
+      <tr><td style="padding:28px 24px 8px;">
+        <p style="margin:0 0 6px; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#047857;">Commission earned</p>
+        <p style="margin:0 0 18px; font-size:22px; font-weight:bold; color:#111111;">Hi {{ $json.affiliateName }},</p>
+        <p style="margin:0 0 18px; font-size:15px; line-height:1.6; color:#333333;">An order using your code just cleared payment.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr>
+          <td style="background:#fafafa; border:1px solid #e5e5e5; border-radius:8px; padding:16px 18px;">
+            <p style="margin:0 0 10px; font-size:12px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#666666;">Your code {{ $json.code }}</p>
+            <p style="margin:0 0 4px; font-size:14px; line-height:1.6; color:#666666;">Order {{ $json.orderId }} &middot; paid {{ $json.paidDate }}</p>
+            <p style="margin:0 0 10px; font-size:14px; line-height:1.6; color:#666666;">Order value {{ $json.baseLine }} &middot; your rate {{ $json.ratePct }}%</p>
+            <p style="margin:0; font-size:22px; font-weight:bold; color:#047857;">{{ $json.commissionLine }}</p>
+          </td>
+        </tr></table>
+        <p style="margin:0 0 18px; font-size:14px; line-height:1.6; color:#666666;">Order value is the products only &mdash; shipping is paid straight to the carrier, so it does not earn commission.</p>
+        <p style="margin:0 0 24px; font-size:14px; line-height:1.6; color:#666666;">Questions about your commission? Just reply to this email.</p>
+      </td></tr>
+      <tr><td style="border-top:1px solid #e5e5e5; padding:16px 24px;">
+        <p style="margin:0; font-size:12px; line-height:1.6; color:#999999;">GOD MUSCLE GEARS &middot; <a href="https://godmusclegears.com" style="color:#999999; text-decoration:underline;">godmusclegears.com</a><br>This is an automated message about your affiliate code.</p>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
