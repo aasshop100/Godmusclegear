@@ -1,0 +1,93 @@
+GOD MUSCLE GEARS - AFFILIATE WELCOME EMAIL
+Plain text on purpose. A one-to-one onboarding message lands in Primary;
+the same thing as branded HTML gets filed under Promotions. Her commission
+notifications are transactional HTML and that is fine - this one is a letter.
+
+Sent by hand through GMG - One-off Email when an affiliate is switched on.
+Replace {{NAME}}, {{CODE}} and {{RATE}}. Nothing else should change.
+
+WHAT THIS EMAIL DELIBERATELY DOES NOT SAY:
+  - how self-use is detected (saying "we match your email" just teaches
+    someone to use a different one)
+  - anything about margins, product cost or what the programme costs us
+  - any mechanism: no sheet, no tabs, no workflows
+  - any customer information, ever
+Say the rule, not the enforcement.
+
+----------------------------------------------------------------------
+SUBJECT: Your God Muscle Gears affiliate code is ready
+----------------------------------------------------------------------
+
+Hi {{NAME}},
+
+Welcome aboard. Everything you need is below - it is short on purpose.
+
+
+YOUR CODE
+
+  {{CODE}}
+
+Share it however suits you. Anyone who uses it gets 10% off their order,
+and you earn on it.
+
+
+WHAT YOU EARN
+
+You are on {{RATE}}% commission.
+
+It is worked out on the product value of the order. Shipping is not
+included, because that goes straight to the courier and we make nothing
+on it.
+
+You earn once an order has actually been paid for. Nothing is owed on an
+order that never gets completed, so you will never be asked to give
+anything back.
+
+
+MOVING UP
+
+There are three levels, and they are based on what your code brings in
+over the previous six months:
+
+  Starter   from $0        5%
+  Partner   from $1,250    8%
+  Elite     from $3,750   10%
+
+If you have a quiet patch you keep your level for another 60 days before
+anything changes, and it only ever steps down one level at a time. A new
+rate applies to orders from that point on - whatever you have already
+earned is yours and is never recalculated.
+
+
+WHEN YOU GET PAID
+
+Every Saturday. We total up everything that has been paid for since the
+last payout and send it across.
+
+If a week comes to less than $10 it simply rolls into the next one.
+Nothing is lost.
+
+
+WHAT YOU WILL SEE
+
+Each time an order using your code is paid, you get an email from us with
+the order reference, the order value and what you earned. That way you can
+check the running total against your own records at any time.
+
+Those emails are deliberately sparse. We do not share customer details
+with anyone - not names, not addresses, not what was ordered. You will
+know an order happened and what it was worth, and that is all. The same
+protection applies to every customer you ever send us.
+
+
+ONE RULE
+
+Please do not use your own code for your own orders. It is the only thing
+that will get a code switched off.
+
+
+Any questions at all, just reply to this email.
+
+Thanks,
+GOD MUSCLE GEARS
+admin@godmusclegears.com | t.me/Godmusclegear
