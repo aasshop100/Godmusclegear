@@ -626,6 +626,12 @@ async function handleCheckoutSubmit(event) {
   // that a successful order produces.
   let captchaRejected = false;
 
+  // Set when n8n refuses the order because the promo code belongs to the
+  // buyer themselves. A separate flag from captchaRejected because the two
+  // need opposite messages: one asks the buyer to try again, the other must
+  // not, since trying again will fail identically.
+  let selfUseRejected = false;
+
   const orderBody = JSON.stringify({
     orderId: orderId,
     coin: paymentMethod,
@@ -673,7 +679,16 @@ async function handleCheckoutSubmit(event) {
       // already consumed it, so every retry re-sends a burned token, fails
       // identically, and only multiplies the alert Lester receives. Retrying
       // is for momentary transport faults, not for a verdict.
-      if (quoteRes.status === 403) { captchaRejected = true; break; }
+      // n8n answers 403 for TWO different refusals, so the status alone does
+      // not say which. Read the error string: without this an affiliate using
+      // their own code is told to complete the captcha, which they already
+      // did, and which would not help.
+      if (quoteRes.status === 403) {
+        let reason = '';
+        try { reason = ((await quoteRes.json()) || {}).error || ''; } catch (e) { reason = ''; }
+        if (reason === 'affiliate_self_use') { selfUseRejected = true; } else { captchaRejected = true; }
+        break;
+      }
       if (!quoteRes.ok) throw new Error('create-order returned ' + quoteRes.status);
       const quote = await quoteRes.json();
       // requiresPayment distinguishes a legitimate bank-transfer order, which
@@ -703,7 +718,24 @@ async function handleCheckoutSubmit(event) {
 
   // Never send a blocked buyer to the success page. Unlike an n8n outage,
   // where the Telegram already reached Lester and the sale is recoverable,
-  // a captcha rejection means no order exists anywhere and never will.
+  // a refusal means no order exists anywhere and never will. Both refusals
+  // below are final, so both must stop here rather than fall through.
+
+  // The promo code is an affiliate's own. Worded vaguely on purpose: naming
+  // the reason would confirm to anyone probing codes that a given code exists
+  // and is tied to the details they just typed. Lester gets the full detail by
+  // Telegram instead.
+  if (selfUseRejected) {
+    alert('⚠ This promo code cannot be used on this order.\n\nPlease remove the code and order again, or contact us on Telegram if you believe this is a mistake.');
+    releaseButton();
+    if (typeof grecaptcha !== 'undefined' && grecaptcha.reset) {
+      try { grecaptcha.reset(); } catch (e) {}
+    }
+    return;
+  }
+
+  // A burned or missing captcha token. showCaptchaWarning asks them to tick
+  // the box again, which is the right advice here and the wrong advice above.
   if (captchaRejected) {
     showCaptchaWarning();
     releaseButton();
