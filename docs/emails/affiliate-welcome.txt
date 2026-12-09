@@ -14,6 +14,19 @@ WHAT THIS EMAIL DELIBERATELY DOES NOT SAY:
   - any customer information, ever
 Say the rule, not the enforcement.
 
+IF THIS AFFILIATE HAS A FIXED RATE (a rateOverride on their row):
+DELETE the MOVING UP section and use the block below instead. The tier
+engine cannot change a rate that is overridden, so leaving the tier ladder
+in would promise them a rise they can never get. Sue Anima is on a fixed
+8% by agreement - Lester confirmed 2026-12-09 that it stays fixed.
+
+  YOUR RATE
+
+  Your {{RATE}}% is agreed and fixed. It does not move up or down with
+  what you sell, and it is not affected by a quiet month. Whatever you
+  earn is yours and is never recalculated.
+
+
 ----------------------------------------------------------------------
 SUBJECT: Your God Muscle Gears affiliate code is ready
 ----------------------------------------------------------------------
