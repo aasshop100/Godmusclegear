@@ -891,7 +891,7 @@ const FEATURED_CATALOG = (function () {
     ['sixpex-trenbopex-a100',      'TRENBOPEX A100',                           108.00, 'images/sixpex-trenbopex-a100.jpg',      'Sixpex', 'Injectable'],
     ['sixpex-trenbopex-e200',      'TRENBOPEX E200',                           121.50, 'images/sixpex-trenbopex-e200.jpg',      'Sixpex', 'Injectable'],
     ['sixpex-hcg5000',             'GONADOPEX 5000 (HCG)',                      94.50, 'images/sixpex-hcg5000.jpg',             'Sixpex', 'Injectable'],
-    ['sixpex-hgh100',              'SOMATROPEX 100',                           350.00, 'images/sixpex-hgh100.jpg',              'Sixpex', 'Injectable'],
+    ['sixpex-hgh100',              'SOMATROPEX 100',                           446.00, 'images/sixpex-hgh100.jpg',              'Sixpex', 'Injectable'],
     // Sixpex — Peptides
     ['sixpex-bpc157',              'BPC-157 5MG',                               48.60, 'images/sixpex-bpc157.jpg',              'Sixpex', 'Peptide'],
     ['sixpex-igf1-lr3-01',         'IGF-1 LR-3 0.1MG',                          75.60, 'images/sixpex-igf1-lr3-01.jpg',         'Sixpex', 'Peptide'],
@@ -901,10 +901,10 @@ const FEATURED_CATALOG = (function () {
     ['sixpex-tb500',               'TB-500 5MG',                                67.50, 'images/sixpex-tb500.jpg',               'Sixpex', 'Peptide'],
     ['sixpex-retatrutide',          'RETATRUTIDE 10MG',                          127.00, 'images/sixpex-retatrutide.jpg',        'Sixpex', 'Peptide'],
     ['sixpex-hexarelin',            'HEXARELIN 5MG',                              103.00, 'images/sixpex-hexarelin.jpg',          'Sixpex', 'Peptide'],
-    ['sixpex-tesamorelin-5',        'TESAMORELIN 5MG',                            99.00, 'images/sixpex-tesamorelin-5.jpg',      'Sixpex', 'Peptide'],
+    ['sixpex-tesamorelin-5',        'TESAMORELIN 5MG',                            122.00, 'images/sixpex-tesamorelin-5.jpg',      'Sixpex', 'Peptide'],
     ['sixpex-mazdutide-10',         'MAZDUTIDE 10MG',                            140.00, 'images/sixpex-mazdutide-10.jpg',       'Sixpex', 'Peptide'],
     ['sixpex-cagrilintide',         'CAGRILINTIDE 10MG',                         162.00, 'images/sixpex-cagrilintide.jpg',       'Sixpex', 'Peptide'],
-    ['sixpex-pt-141',               'PT-141 10MG',                                57.00, 'images/sixpex-pt-141.jpg',             'Sixpex', 'Peptide'],
+    ['sixpex-pt-141',               'PT-141 10MG',                                68.00, 'images/sixpex-pt-141.jpg',             'Sixpex', 'Peptide'],
     ['sixpex-tirzepatide-10',       'TIRZEPATIDE 10MG',                          130.00, 'images/sixpex-tirzepatide-10.jpg',     'Sixpex', 'Peptide'],
     ['sixpex-ghk-cu-50',            'GHK-CU 50MG',                                108.00, 'images/sixpex-ghk-cu-50.jpg',          'Sixpex', 'Peptide'],
     // Sixpex — Orals
