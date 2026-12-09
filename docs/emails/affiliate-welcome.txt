@@ -1,31 +1,28 @@
 GOD MUSCLE GEARS - AFFILIATE WELCOME EMAIL
-Plain text on purpose. A one-to-one onboarding message lands in Primary;
-the same thing as branded HTML gets filed under Promotions. Her commission
-notifications are transactional HTML and that is fine - this one is a letter.
-
 Sent by hand through GMG - One-off Email when an affiliate is switched on.
-Replace {{NAME}}, {{CODE}} and {{RATE}}. Nothing else should change.
+Replace {{NAME}}, {{CODE}} and {{RATE}}.
+
+PLAIN TEXT ON PURPOSE. A one-to-one onboarding letter lands in Primary; the same
+content as branded HTML gets filed under Promotions. Her commission notifications
+are transactional HTML and that is a different job.
+
+DO NOT HARD-WRAP THE BODY. Each paragraph is ONE long line and the mail client
+wraps it to whatever width the reader has. The first version of this email was
+wrapped at 70 characters and arrived looking ragged in Gmail, with short broken
+lines on a phone. One blank line between paragraphs, never two.
 
 WHAT THIS EMAIL DELIBERATELY DOES NOT SAY:
-  - how self-use is detected (saying "we match your email" just teaches
-    someone to use a different one)
-  - anything about margins, product cost or what the programme costs us
+  - how self-use is detected (saying "we match your email" only teaches someone
+    to use a different one)
+  - anything about margins, product cost, or what the programme costs us
   - any mechanism: no sheet, no tabs, no workflows
   - any customer information, ever
 Say the rule, not the enforcement.
 
-IF THIS AFFILIATE HAS A FIXED RATE (a rateOverride on their row):
-DELETE the MOVING UP section and use the block below instead. The tier
-engine cannot change a rate that is overridden, so leaving the tier ladder
-in would promise them a rise they can never get. Sue Anima is on a fixed
-8% by agreement - Lester confirmed 2026-12-09 that it stays fixed.
-
-  YOUR RATE
-
-  Your {{RATE}}% is agreed and fixed. It does not move up or down with
-  what you sell, and it is not affected by a quiet month. Whatever you
-  earn is yours and is never recalculated.
-
+IF THIS AFFILIATE HAS A FIXED RATE (a rateOverride on their row): delete the
+MOVING UP section and use YOUR RATE instead. The tier engine cannot change an
+overridden rate, so the ladder would promise a rise they can never get. Sue Anima
+is on a fixed 8% - Lester confirmed 2026-12-09 that it stays fixed.
 
 ----------------------------------------------------------------------
 SUBJECT: Your God Muscle Gears affiliate code is ready
@@ -35,76 +32,43 @@ Hi {{NAME}},
 
 Welcome aboard, and thank you for coming on with us.
 
-Here is your affiliate code:
+Here is your affiliate code: {{CODE}}
 
-  {{CODE}}
+We came to you because we think you can genuinely sell this. You know the people in this space and you know how to talk to them, and that is worth more to us than any advert we could pay for.
 
-We came to you because we think you can genuinely sell this. You know the
-people in this space and you know how to talk to them, and that is worth
-more to us than any advert we could pay for.
-
-Send people to www.godmusclegears.com and have them put your code in at
-checkout. They get 10% off their order, and you earn on it. Share it
-however suits you - there is no script to follow and no rules about where
-you post it.
+Send people to www.godmusclegears.com and have them enter your code at checkout. They get 10% off, and you earn on it. Share it however suits you - there is no script to follow and no rules about where you post it.
 
 Everything else you need is below. It is short on purpose.
 
-
 WHAT YOU EARN
 
-You are on {{RATE}}% commission.
+You are on {{RATE}}% commission, worked out on the product value of the order. Shipping is not included, because that goes straight to the courier and we make nothing on it.
 
-It is worked out on the product value of the order. Shipping is not
-included, because that goes straight to the courier and we make nothing
-on it.
-
-You earn once an order has actually been paid for. Nothing is owed on an
-order that never gets completed, so you will never be asked to give
-anything back.
-
+You earn once an order has actually been paid for. Nothing is owed on an order that never gets completed, so you will never be asked to give anything back.
 
 MOVING UP
 
-There are three levels, and they are based on what your code brings in
-over the previous six months:
+There are three levels, based on what your code brings in over the previous six months: Starter from $0 earns 5%, Partner from $1,250 earns 8%, and Elite from $3,750 earns 10%.
 
-  Starter   from $0        5%
-  Partner   from $1,250    8%
-  Elite     from $3,750   10%
+If you have a quiet patch you keep your level for another 60 days before anything changes, and it only ever steps down one level at a time. A new rate applies to orders from that point on - whatever you have already earned is yours and is never recalculated.
 
-If you have a quiet patch you keep your level for another 60 days before
-anything changes, and it only ever steps down one level at a time. A new
-rate applies to orders from that point on - whatever you have already
-earned is yours and is never recalculated.
+YOUR RATE   [use INSTEAD of MOVING UP when the rate is fixed]
 
+Your {{RATE}}% is agreed and fixed. It does not move up or down with what you sell, and a quiet month does not affect it. Whatever you earn is yours and is never recalculated.
 
 WHEN YOU GET PAID
 
-Every Saturday. We total up everything that has been paid for since the
-last payout and send it across.
-
-If a week comes to less than $10 it simply rolls into the next one.
-Nothing is lost.
-
+Every Saturday. We total up everything that has been paid for since the last payout and send it across. If a week comes to less than $10 it simply rolls into the next one - nothing is lost.
 
 WHAT YOU WILL SEE
 
-Each time an order using your code is paid, you get an email from us with
-the order reference, the order value and what you earned. That way you can
-check the running total against your own records at any time.
+Each time an order using your code is paid, you get an email from us with the order reference, the order value and what you earned, so you can check your running total against your own records at any time.
 
-Those emails are deliberately sparse. We do not share customer details
-with anyone - not names, not addresses, not what was ordered. You will
-know an order happened and what it was worth, and that is all. The same
-protection applies to every customer you ever send us.
-
+Those emails are deliberately sparse. We do not share customer details with anyone - not names, not addresses, not what was ordered. You will know an order happened and what it was worth, and that is all. The same protection applies to every customer you ever send us.
 
 ONE RULE
 
-Please do not use your own code for your own orders. It is the only thing
-that will get a code switched off.
-
+Please do not use your own code for your own orders. It is the only thing that will get a code switched off.
 
 Any questions at all, just reply to this email.
 
