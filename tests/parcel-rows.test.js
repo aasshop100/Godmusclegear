@@ -242,3 +242,44 @@ test('decideStale treats a parcel with no timestamp as stale', () => {
   });
   assert.strictEqual(out.length, 1);
 });
+
+// ------------------------------------- whitespace inside a tracking number
+// REAL INCIDENT, 2026-12-10 — see tests/tracking-email.test.js for the full
+// story. Shippo rejects `9400 1401 0962 8141 8391 61` with
+// `400 Invalid tracking number`, and because a row is written only on a
+// successful registration, the failure repeated every night.
+
+test('decideRegistration strips spaces before registering', () => {
+  const out = decideRegistration({
+    trackingNumbers: ['9400 1401 0962 8141 8391 61'],
+    parcels: [],
+  });
+  assert.deepStrictEqual(out.toRegister, ['9400140109628141839161']);
+});
+
+test('decideRegistration does not re-register a row held unspaced', () => {
+  // THE EXPENSIVE ONE. Registering twice is a duplicate charge and a
+  // duplicate subscription Shippo gives no way to delete, so the spaced
+  // input and the clean row MUST compare equal.
+  const out = decideRegistration({
+    trackingNumbers: ['9400 1401 0962 8141 8391 61'],
+    parcels: [parcel({ trackingNumber: '9400140109628141839161' })],
+  });
+  assert.deepStrictEqual(out.toRegister, []);
+});
+
+test('decideRegistration treats a spaced row as the same parcel', () => {
+  const out = decideRegistration({
+    trackingNumbers: ['9400140109628141839161'],
+    parcels: [parcel({ trackingNumber: '9400 1401 0962 8141 8391 61' })],
+  });
+  assert.deepStrictEqual(out.toRegister, []);
+});
+
+test('decideRegistration collapses spaced and clean duplicates in one run', () => {
+  const out = decideRegistration({
+    trackingNumbers: ['9400 1401 0962', '9400140109 62'],
+    parcels: [],
+  });
+  assert.deepStrictEqual(out.toRegister, ['940014010962']);
+});

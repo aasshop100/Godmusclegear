@@ -28,10 +28,24 @@
 
   // Mirrors trackingNumbersFromText in Sales Ops: the same field is typed by
   // the same human, so the same separators have to work on both sides.
+  //
+  // WARNING: ALL WHITESPACE INSIDE A NUMBER IS STRIPPED, not just the ends.
+  // A carrier number never legitimately contains a space, but a human
+  // copying one off a label types it in groups - and on 2026-12-10 that
+  // cost ORDER-1796657543980 its second parcel's status emails. The
+  // customer email rendered the spaced string happily, because it only
+  // displays it, while Shippo rejected the same string with
+  // 400 Invalid tracking number, so that parcel was never subscribed to
+  // status updates and the failure repeated every night.
+  //
+  // Stripping here also makes the spaced value already sitting in
+  // Orders.trackingEmailed compare EQUAL to the clean one, so correcting a
+  // number does not re-email a customer about a parcel they were already
+  // told about.
   function parseNumbers(value) {
     return String(value === undefined || value === null ? '' : value)
       .split(/[\n,;/]+/)
-      .map(function (item) { return item.trim(); })
+      .map(function (item) { return item.replace(/\s+/g, ''); })
       .filter(Boolean);
   }
 

@@ -76,17 +76,32 @@
     return Array.isArray(input && input.parcels) ? input.parcels : [];
   }
 
+  // A TRACKING NUMBER IS COMPARED AND SENT WITH NO WHITESPACE IN IT.
+  // text() only trims the ends, which is right for a name or a status and
+  // wrong for a number a human typed in groups off a label. Shippo answers
+  // 400 Invalid tracking number to "9400 1401 0962 8141 8391 61" - it did,
+  // on 2026-12-10 - and because a parcels row is written only after a
+  // SUCCESSFUL registration, that failure repeats nightly forever.
+  //
+  // It must normalise BOTH sides of the diff. Comparing a spaced input
+  // against a clean row would register an already-registered parcel a
+  // second time: a duplicate charge and a duplicate Shippo subscription
+  // that cannot be deleted, which means two of every status email.
+  function numberText(value) {
+    return String(value === undefined || value === null ? '' : value).replace(/\s+/g, '');
+  }
+
   function decideRegistration(input) {
     const known = {};
     rowsOf(input).forEach(function (row) {
-      known[text(row && row.trackingNumber)] = true;
+      known[numberText(row && row.trackingNumber)] = true;
     });
 
     const seen = {};
     const out = [];
     (Array.isArray(input && input.trackingNumbers) ? input.trackingNumbers : []).forEach(
       function (raw) {
-        const number = text(raw);
+        const number = numberText(raw);
         if (!number || known[number] || seen[number]) return;
         seen[number] = true;
         out.push(number);
@@ -210,6 +225,7 @@
     MOVING: MOVING,
     isYes: isYes,
     mapShippoStatus: mapShippoStatus,
+    numberText: numberText,
     decideRegistration: decideRegistration,
     decideWebhook: decideWebhook,
     decideTransitSweep: decideTransitSweep,

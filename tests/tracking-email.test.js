@@ -88,3 +88,57 @@ test('duplicates within one input collapse', () => {
   assert.deepStrictEqual(d.newNumbers, ['A1']);
   assert.strictEqual(d.emailedAfter, 'A1');
 });
+
+// --------------------------------------------- whitespace inside a number
+// REAL INCIDENT, 2026-12-10. ORDER-1796657543980's second number was typed
+// into Sales Ops as `9400 1401 0962 8141 8391 61`. The customer email went
+// out fine (it only displays the string) but Shippo answered
+// `400 Invalid tracking number`, so the parcel was never subscribed to
+// status updates and no in-transit or delivered email could ever fire.
+// A carrier number never legitimately contains a space, so strip them.
+
+test('parseNumbers strips spaces inside a number', () => {
+  assert.deepStrictEqual(
+    parseNumbers('9400 1401 0962 8141 8391 61'),
+    ['9400140109628141839161']
+  );
+});
+
+test('parseNumbers strips tabs and non-breaking spaces too', () => {
+  assert.deepStrictEqual(parseNumbers('94 00\t1401 0962'), ['940014010962']);
+});
+
+test('parseNumbers still splits on the real separators after stripping', () => {
+  assert.deepStrictEqual(
+    parseNumbers('9400 1401, 9205 5904\n9400 7777'),
+    ['94001401', '92055904', '94007777']
+  );
+});
+
+test('a spaced number already emailed unspaced is NOT emailed again', () => {
+  const out = decideSend({
+    row: row({ trackingEmailed: '9400140109628141839161' }),
+    trackingNumbers: ['9400 1401 0962 8141 8391 61'],
+  });
+  assert.strictEqual(out.action, 'skip');
+  assert.strictEqual(out.reason, 'no-new-numbers');
+});
+
+test('a number emailed WITH spaces is not re-emailed once typed clean', () => {
+  // The reverse of the case above, and the one that matters for the live
+  // sheet: Orders.trackingEmailed already holds the spaced string.
+  const out = decideSend({
+    row: row({ trackingEmailed: '9205590407363601118620\n9400 1401 0962 8141 8391 61' }),
+    trackingNumbers: ['9205590407363601118620', '9400140109628141839161'],
+  });
+  assert.strictEqual(out.action, 'skip');
+});
+
+test('the number the customer is emailed carries no spaces', () => {
+  const out = decideSend({
+    row: row({ trackingEmailed: '' }),
+    trackingNumbers: ['9400 1401 0962 8141 8391 61'],
+  });
+  assert.deepStrictEqual(out.newNumbers, ['9400140109628141839161']);
+  assert.strictEqual(out.emailedAfter, '9400140109628141839161');
+});
